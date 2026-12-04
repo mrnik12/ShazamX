@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# != 1 ]]; then
-    echo 'Usage: bash tweak/previews/build.sh /path/to/ShazamX_0.5.0_iphoneos-arm.deb' >&2
+    echo 'Usage: bash tweak/build.sh /path/to/ShazamX_0.5.0_iphoneos-arm.deb' >&2
     exit 2
 fi
 
@@ -15,7 +15,7 @@ export THEOS=${THEOS:-/opt/theos}
 
 printf '%s  %s\n' 071c5a9aad8e293c3f0dea24c23f302a228fdc897664218dbd9f78867633f918 "$base" | sha256sum -c -
 mkdir "$scratch/tweak"
-cp "$project/"{Makefile,Previews.xm,ShazamXPreviews.plist} "$scratch/tweak/"
+cp "$project/previews/"{Makefile,Previews.xm,ShazamXPreviews.plist} "$scratch/tweak/"
 make -C "$scratch/tweak" stage FINALPACKAGE=1
 dpkg-deb -R "$base" "$scratch/package"
 
@@ -28,7 +28,7 @@ import sys
 path = Path(sys.argv[1])
 preferences = plistlib.loads(path.read_bytes())
 items = preferences["items"]
-if items[-1].get("key") != "RecognitionServer" or "Netrun" not in items[-2].get("footerText", ""):
+if items[-1].get("key") != "RecognitionServer" or items[-2].get("cell") != "PSGroupCell":
     raise ValueError("Unexpected server picker in the 0.4.1 preferences")
 del items[-2:]
 path.write_bytes(plistlib.dumps(preferences, sort_keys=False))
