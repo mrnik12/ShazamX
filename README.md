@@ -27,3 +27,5 @@ The build script accepts the HTTPS origin of a compatible relay. See the [relay 
 ## License
 
 The ShazamX tweak source is available under the [MIT license](LICENSE). Shazam must be installed separately.
+
+[ShazamX 0.5.0 source and build instructions](source/previews/README.md)
