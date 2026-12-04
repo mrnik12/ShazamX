@@ -5,7 +5,7 @@
 Build with Theos, an armv7-capable clang toolchain, the iOS 6.1 SDK, `dpkg-deb`, curl, and Python 3. Set `THEOS` if Theos is installed outside `/opt/theos`. The script downloads and verifies the public 0.4.1 base package. Run from the repository root.
 
 ```sh
-bash source/previews/build.sh /tmp/ShazamX_0.5.0_iphoneos-arm.deb
+bash tweak/previews/build.sh /tmp/ShazamX_0.5.0_iphoneos-arm.deb
 ```
 
 Use a separate output path to keep the published DEB and Cydia index checksums intact. Build timestamps and toolchain details can change the archive checksum.

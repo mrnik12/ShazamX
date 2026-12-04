@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# != 1 ]]; then
-    echo 'Usage: bash source/previews/build.sh /path/to/ShazamX_0.5.0_iphoneos-arm.deb' >&2
+    echo 'Usage: bash tweak/previews/build.sh /path/to/ShazamX_0.5.0_iphoneos-arm.deb' >&2
     exit 2
 fi
 
