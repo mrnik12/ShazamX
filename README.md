@@ -1,7 +1,8 @@
 ## ShazamX
 
 ShazamX restores song recognition, previews, and sharing in older versions of Shazam. You can tag songs offline and let ShazamX retry them when you reopen the app with an internet connection.
-Shazam version	Supported setup
+Shazam version
+
 5.1.1	iPhone on iOS 5+
 5.5.1	iPhone on iOS 6+
 7.2.0	iPhone on iOS 6+ (flat design), and iPad in the native fullscreen layout
