@@ -13,7 +13,13 @@ Shazam Versions:
 
 ## Build
 
-Follow the [0.5.0 build instructions](tweak/previews/README.md). The build compiles the preview and sharing module and reuses the recognition and offline-tagging binary from the public 0.4.1 package, as the shipped 0.5.0 DEB does.
+The [0.6.0 tweak source](tweak/compat) builds recognition, offline tagging, previews, and sharing into one ARMv7 dylib. Install Theos with the iPhoneOS 6.1 SDK and use the original 0.5.0 DEB as the packaging base.
+
+```sh
+bash tweak/build.sh /path/to/ShazamX_0.5.0_iphoneos-arm.deb
+```
+
+The script verifies the base package checksum and writes `ShazamX_0.6.0_iphoneos-arm.deb` to the current directory.
 
 ## License
 
